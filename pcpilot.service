@@ -1,0 +1,13 @@
+[Unit]
+Description=PcPilot Server (Linux, NVIDIA)
+After=graphical-session.target network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/share/pcpilot/PcPilot.Server
+Restart=on-failure
+RestartSec=3
+Environment=DISPLAY=:0
+
+[Install]
+WantedBy=default.target
